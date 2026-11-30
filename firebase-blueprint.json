@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Individual lawyer or legal researcher profile and Indian statutory preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "role": {
+          "type": "string",
+          "enum": ["Advocate", "Law Student (LL.B. / B.A. LL.B.)", "Legal Researcher", "Judicial Clerk"]
+        },
+        "barOrRollNumber": { "type": "string", "maxLength": 80 },
+        "organization": { "type": "string", "maxLength": 140 },
+        "primaryCourt": { "type": "string", "maxLength": 140 },
+        "statutePreference": {
+          "type": "string",
+          "enum": ["BNS / BNSS / BSA (2023)", "IPC / CrPC / IEA (Legacy)", "Both (Cross-Referenced)"]
+        },
+        "bio": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "role", "statutePreference", "createdAt", "updatedAt"]
+    },
+    "LegalCase": {
+      "title": "LegalCase",
+      "description": "Individual lawyer legal case dossier containing structured claims, evidence, timeline, contradictions, and summary.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "caseNumber": { "type": "string", "maxLength": 80 },
+        "jurisdiction": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 2500 },
+        "lastAnalyzedAt": { "type": "string" },
+        "people": { "type": "array" },
+        "claims": { "type": "array" },
+        "evidence": { "type": "array" },
+        "relationships": { "type": "array" },
+        "timeline": { "type": "array" },
+        "contradictions": { "type": "array" },
+        "summary": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "category", "createdAt", "updatedAt"]
+    },
+    "CaseDocument": {
+      "title": "CaseDocument",
+      "description": "Uploaded legal exhibit, witness statement, FIR, or evidence log stored inside a case.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "caseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "docType": {
+          "type": "string",
+          "enum": ["witness_statement", "investigation_report", "evidence_record", "correspondence", "legal_filing"]
+        },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "pageCount": { "type": "integer" },
+        "pages": { "type": "array" },
+        "fullText": { "type": "string", "maxLength": 350000 },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "caseId", "title", "docType", "fileName", "pageCount", "pages", "fullText", "uploadedAt"]
+    },
+    "AssistantMessage": {
+      "title": "AssistantMessage",
+      "description": "Indian Law AI Legal Assistant conversation turn scoped to a case.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "caseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 20000 },
+        "applicableProvisions": { "type": "array" },
+        "citedDocRefs": { "type": "array" },
+        "suggestedFollowUps": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "caseId", "role", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private profile document per authenticated lawyer or legal researcher."
+    },
+    "/cases/{caseId}": {
+      "schema": { "$ref": "#/entities/LegalCase" },
+      "description": "Case workspace document owned by an individual authenticated lawyer."
+    },
+    "/cases/{caseId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/CaseDocument" },
+      "description": "Uploaded source documents belonging to a case."
+    },
+    "/cases/{caseId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/AssistantMessage" },
+      "description": "Indian Law AI assistant messages belonging to a case."
+    }
+  }
+}

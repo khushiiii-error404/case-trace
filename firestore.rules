@@ -1,0 +1,355 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(ownerId) {
+      return isVerifiedUser() && request.auth.uid == ownerId;
+    }
+
+    function isValidUserRole(role) {
+      return role in [
+        'Advocate',
+        'Law Student (LL.B. / B.A. LL.B.)',
+        'Legal Researcher',
+        'Judicial Clerk'
+      ];
+    }
+
+    function isValidStatutePref(pref) {
+      return pref in [
+        'BNS / BNSS / BSA (2023)',
+        'IPC / CrPC / IEA (Legacy)',
+        'Both (Cross-Referenced)'
+      ];
+    }
+
+    function isValidDocType(docType) {
+      return docType in [
+        'witness_statement',
+        'investigation_report',
+        'evidence_record',
+        'correspondence',
+        'legal_filing'
+      ];
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'fullName',
+          'email',
+          'role',
+          'barOrRollNumber',
+          'organization',
+          'primaryCourt',
+          'statutePreference',
+          'bio',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'fullName',
+          'email',
+          'role',
+          'barOrRollNumber',
+          'organization',
+          'primaryCourt',
+          'statutePreference',
+          'bio',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && isValidUserRole(data.role)
+        && data.barOrRollNumber is string && data.barOrRollNumber.size() <= 80
+        && data.organization is string && data.organization.size() <= 140
+        && data.primaryCourt is string && data.primaryCourt.size() <= 140
+        && isValidStatutePref(data.statutePreference)
+        && data.bio is string && data.bio.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBoundedList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is map);
+    }
+
+    function isValidLegalCase(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'title',
+          'caseNumber',
+          'jurisdiction',
+          'category',
+          'description',
+          'lastAnalyzedAt',
+          'people',
+          'claims',
+          'evidence',
+          'relationships',
+          'timeline',
+          'contradictions',
+          'summary',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'title',
+          'caseNumber',
+          'jurisdiction',
+          'category',
+          'description',
+          'lastAnalyzedAt',
+          'people',
+          'claims',
+          'evidence',
+          'relationships',
+          'timeline',
+          'contradictions',
+          'summary',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 180
+        && data.caseNumber is string && data.caseNumber.size() <= 80
+        && data.jurisdiction is string && data.jurisdiction.size() <= 160
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 100
+        && data.description is string && data.description.size() <= 2500
+        && (data.lastAnalyzedAt == null || data.lastAnalyzedAt is timestamp)
+        && isValidBoundedList(data.people, 50)
+        && isValidBoundedList(data.claims, 100)
+        && isValidBoundedList(data.evidence, 100)
+        && isValidBoundedList(data.relationships, 200)
+        && isValidBoundedList(data.timeline, 100)
+        && isValidBoundedList(data.contradictions, 50)
+        && (data.summary == null || data.summary is map)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCaseDocument(data, caseId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'caseId',
+          'title',
+          'docType',
+          'fileName',
+          'pageCount',
+          'pages',
+          'fullText',
+          'uploadedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'caseId',
+          'title',
+          'docType',
+          'fileName',
+          'pageCount',
+          'pages',
+          'fullText',
+          'uploadedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidId(data.caseId)
+        && data.caseId == caseId
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 180
+        && isValidDocType(data.docType)
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 200
+        && data.pageCount is int && data.pageCount >= 1 && data.pageCount <= 200
+        && isValidBoundedList(data.pages, 200)
+        && data.fullText is string && data.fullText.size() <= 350000
+        && data.uploadedAt is timestamp;
+    }
+
+    function isValidAssistantMessage(data, caseId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'caseId',
+          'role',
+          'content',
+          'applicableProvisions',
+          'citedDocRefs',
+          'suggestedFollowUps',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'caseId',
+          'role',
+          'content',
+          'applicableProvisions',
+          'citedDocRefs',
+          'suggestedFollowUps',
+          'createdAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidId(data.caseId)
+        && data.caseId == caseId
+        && data.role in ['user', 'assistant']
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 20000
+        && isValidBoundedList(data.applicableProvisions, 20)
+        && isValidBoundedList(data.citedDocRefs, 20)
+        && (data.suggestedFollowUps is list
+            && data.suggestedFollowUps.size() <= 10
+            && (data.suggestedFollowUps.size() == 0 || data.suggestedFollowUps[0] is string))
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collection: Private User Profiles (PII Isolated) ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'fullName',
+          'email',
+          'role',
+          'barOrRollNumber',
+          'organization',
+          'primaryCourt',
+          'statutePreference',
+          'bio',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    // --- Collection: Individual Lawyer Cases ---
+    match /cases/{caseId} {
+      allow get: if isValidId(caseId) && isOwner(existing().ownerId);
+      allow list: if isVerifiedUser() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isValidId(caseId)
+        && isVerifiedUser()
+        && isValidLegalCase(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(caseId)
+        && isOwner(existing().ownerId)
+        && isValidLegalCase(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'caseNumber', 'jurisdiction', 'category', 'description', 'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'people', 'claims', 'evidence', 'relationships', 'timeline', 'contradictions', 'summary', 'lastAnalyzedAt', 'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'claims', 'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'contradictions', 'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['updatedAt'])
+        );
+
+      allow delete: if isValidId(caseId) && isOwner(existing().ownerId);
+
+      // --- Subcollection: Uploaded Case Documents (Master Gate) ---
+      match /documents/{docId} {
+        allow get: if isValidId(caseId)
+          && isValidId(docId)
+          && isOwner(existing().ownerId)
+          && get(/databases/$(database)/documents/cases/$(caseId)).data.ownerId == request.auth.uid;
+
+        allow list: if isValidId(caseId)
+          && isVerifiedUser()
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(caseId)
+          && isValidId(docId)
+          && isVerifiedUser()
+          && isValidCaseDocument(incoming(), caseId)
+          && incoming().uploadedAt == request.time
+          && getAfter(/databases/$(database)/documents/cases/$(caseId)).data.ownerId == request.auth.uid;
+
+        allow update: if false;
+
+        allow delete: if isValidId(caseId)
+          && isValidId(docId)
+          && isOwner(existing().ownerId)
+          && get(/databases/$(database)/documents/cases/$(caseId)).data.ownerId == request.auth.uid;
+      }
+
+      // --- Subcollection: Indian Law AI Assistant Messages (Master Gate) ---
+      match /messages/{msgId} {
+        allow get: if isValidId(caseId)
+          && isValidId(msgId)
+          && isOwner(existing().ownerId)
+          && get(/databases/$(database)/documents/cases/$(caseId)).data.ownerId == request.auth.uid;
+
+        allow list: if isValidId(caseId)
+          && isVerifiedUser()
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(caseId)
+          && isValidId(msgId)
+          && isVerifiedUser()
+          && isValidAssistantMessage(incoming(), caseId)
+          && incoming().createdAt == request.time
+          && getAfter(/databases/$(database)/documents/cases/$(caseId)).data.ownerId == request.auth.uid;
+
+        allow update: if false;
+
+        allow delete: if isValidId(caseId)
+          && isValidId(msgId)
+          && isOwner(existing().ownerId)
+          && get(/databases/$(database)/documents/cases/$(caseId)).data.ownerId == request.auth.uid;
+      }
+    }
+  }
+}

@@ -1,0 +1,673 @@
+{
+  "cases": [
+    {
+      "id": "case-vance-meridian",
+      "title": "Vance v. Meridian Logistics Corp.",
+      "caseNumber": "CV-2026-04182",
+      "jurisdiction": "Superior Court · Employment & Trade Secrets",
+      "category": "Civil Litigation",
+      "description": "Wrongful termination and alleged proprietary routing-data misappropriation claim. Plaintiff Elena Vance challenges Meridian Logistics’ for-cause dismissal following an October 2026 IT security audit.",
+      "createdAt": "2026-11-12T09:30:00.000Z",
+      "updatedAt": "2026-11-26T14:20:00.000Z",
+      "lastAnalyzedAt": "2026-11-26T14:20:00.000Z",
+      "documents": [
+        {
+          "id": "doc-vm-1",
+          "title": "Exhibit A — Notice of Termination for Cause",
+          "docType": "legal_filing",
+          "fileName": "exhibit_a_termination_notice.txt",
+          "uploadedAt": "2026-11-12T09:35:00.000Z",
+          "pageCount": 2,
+          "pages": [
+            {
+              "pageNumber": 1,
+              "text": "MERIDIAN LOGISTICS CORP. — HUMAN RESOURCES MEMORANDUM\nDate: October 16, 2026\nTo: Elena Vance, Senior Fleet Optimization Analyst\nFrom: David Morales, VP of Operations\nSubject: Immediate Termination for Cause\n\nThis memorandum confirms the immediate termination of your employment with Meridian Logistics Corp. effective October 16, 2026, for gross misconduct and violation of the Confidentiality & Data Security Agreement.\n\nSpecifically, an internal review determined that on the evening of October 14, 2026, at approximately 10:15 PM, you entered the restricted 4th-Floor Server Annex using your security badge and exported confidential Midwest route-pricing spreadsheets onto an unencrypted personal USB drive."
+            },
+            {
+              "pageNumber": 2,
+              "text": "Furthermore, management notes that you failed to return your corporate laptop during the October 16 exit interview, raising serious concern regarding ongoing unauthorized retention of proprietary files.\n\nAccordingly, Meridian Logistics is withholding your Q3 performance bonus of $18,500 pursuant to Section 9.4 of your employment contract."
+            }
+          ],
+          "fullText": "MERIDIAN LOGISTICS CORP. — HUMAN RESOURCES MEMORANDUM\nDate: October 16, 2026\nTo: Elena Vance, Senior Fleet Optimization Analyst\nFrom: David Morales, VP of Operations\nSubject: Immediate Termination for Cause\n\nThis memorandum confirms the immediate termination of your employment with Meridian Logistics Corp. effective October 16, 2026, for gross misconduct and violation of the Confidentiality & Data Security Agreement.\n\nSpecifically, an internal review determined that on the evening of October 14, 2026, at approximately 10:15 PM, you entered the restricted 4th-Floor Server Annex using your security badge and exported confidential Midwest route-pricing spreadsheets onto an unencrypted personal USB drive.\n\nFurthermore, management notes that you failed to return your corporate laptop during the October 16 exit interview, raising serious concern regarding ongoing unauthorized retention of proprietary files.\n\nAccordingly, Meridian Logistics is withholding your Q3 performance bonus of $18,500 pursuant to Section 9.4 of your employment contract."
+        },
+        {
+          "id": "doc-vm-2",
+          "title": "Exhibit B — Sworn Witness Statement of Elena Vance",
+          "docType": "witness_statement",
+          "fileName": "exhibit_b_vance_statement.txt",
+          "uploadedAt": "2026-11-12T09:42:00.000Z",
+          "pageCount": 2,
+          "pages": [
+            {
+              "pageNumber": 1,
+              "text": "SWORN AFFIDAVIT OF ELENA VANCE\nCase Ref: Vance v. Meridian Logistics Corp.\n\n1. On October 14, 2026, I worked at my 3rd-floor workstation until 6:30 PM. At 6:42 PM, I badged out of the main lobby turnstile and walked directly to the Union Station commuter train.\n2. I boarded the 7:05 PM express train and purchased dinner at Northgate Market at 7:48 PM, as reflected on my personal bank statement. I never returned to the Meridian offices that evening and do not possess clearance for the 4th-Floor Server Annex."
+            },
+            {
+              "pageNumber": 2,
+              "text": "3. On October 16, 2026, at 9:15 AM, I met with HR Representative Priya Nair and surrendered my corporate MacBook Pro (Asset Tag #ML-4092) along with my building keycard. Ms. Nair signed my equipment hand-off receipt at 9:25 AM.\n4. Two weeks prior to my termination, on October 2, 2026, I submitted a formal written complaint to Internal Compliance regarding irregular fuel-surcharge billing on the Great Lakes contract."
+            }
+          ],
+          "fullText": "SWORN AFFIDAVIT OF ELENA VANCE\nCase Ref: Vance v. Meridian Logistics Corp.\n\n1. On October 14, 2026, I worked at my 3rd-floor workstation until 6:30 PM. At 6:42 PM, I badged out of the main lobby turnstile and walked directly to the Union Station commuter train.\n2. I boarded the 7:05 PM express train and purchased dinner at Northgate Market at 7:48 PM, as reflected on my personal bank statement. I never returned to the Meridian offices that evening and do not possess clearance for the 4th-Floor Server Annex.\n\n3. On October 16, 2026, at 9:15 AM, I met with HR Representative Priya Nair and surrendered my corporate MacBook Pro (Asset Tag #ML-4092) along with my building keycard. Ms. Nair signed my equipment hand-off receipt at 9:25 AM.\n4. Two weeks prior to my termination, on October 2, 2026, I submitted a formal written complaint to Internal Compliance regarding irregular fuel-surcharge billing on the Great Lakes contract."
+        },
+        {
+          "id": "doc-vm-3",
+          "title": "Exhibit C — Automated Facility Badge Access Log (Oct 14–16)",
+          "docType": "evidence_record",
+          "fileName": "exhibit_c_badge_access_log.txt",
+          "uploadedAt": "2026-11-12T09:50:00.000Z",
+          "pageCount": 1,
+          "pages": [
+            {
+              "pageNumber": 1,
+              "text": "KESTREL PHYSICAL SECURITY — RAW ACCESS AUDIT LOG\nFacility: Meridian HQ, 400 Harbor Ave\nBadge Holder: Elena Vance (Badge ID #B-8814, Tier: 3rd Floor Standard)\n\n2026-10-14 08:31:12 | Main Lobby Turnstile IN  | Badge #B-8814 | GRANTED\n2026-10-14 18:42:09 | Main Lobby Turnstile OUT | Badge #B-8814 | GRANTED\n2026-10-14 19:00:00 | Nightly After-Hours Lock | Badge #B-8814 | AUTO-SUSPENDED (Standard Policy)\n2026-10-14 22:15:44 | 4th-Fl Server Annex Door | Badge #B-3109 (M. Chen) | GRANTED\n2026-10-16 09:02:18 | Main Lobby Turnstile IN  | Badge #B-8814 | GRANTED\n2026-10-16 09:27:05 | HR Admin Console         | Badge #B-8814 | DEACTIVATED BY P. NAIR"
+            }
+          ],
+          "fullText": "KESTREL PHYSICAL SECURITY — RAW ACCESS AUDIT LOG\nFacility: Meridian HQ, 400 Harbor Ave\nBadge Holder: Elena Vance (Badge ID #B-8814, Tier: 3rd Floor Standard)\n\n2026-10-14 08:31:12 | Main Lobby Turnstile IN  | Badge #B-8814 | GRANTED\n2026-10-14 18:42:09 | Main Lobby Turnstile OUT | Badge #B-8814 | GRANTED\n2026-10-14 19:00:00 | Nightly After-Hours Lock | Badge #B-8814 | AUTO-SUSPENDED (Standard Policy)\n2026-10-14 22:15:44 | 4th-Fl Server Annex Door | Badge #B-3109 (M. Chen) | GRANTED\n2026-10-16 09:02:18 | Main Lobby Turnstile IN  | Badge #B-8814 | GRANTED\n2026-10-16 09:27:05 | HR Admin Console         | Badge #B-8814 | DEACTIVATED BY P. NAIR"
+        },
+        {
+          "id": "doc-vm-4",
+          "title": "Exhibit D — IT Security Audit Email & Asset Receipt",
+          "docType": "correspondence",
+          "fileName": "exhibit_d_it_audit_email.txt",
+          "uploadedAt": "2026-11-12T10:01:00.000Z",
+          "pageCount": 1,
+          "pages": [
+            {
+              "pageNumber": 1,
+              "text": "From: Marcus Chen, IT Infrastructure Lead\nTo: David Morales, VP of Operations\nDate: October 15, 2026, 4:10 PM\nSubject: Re: Server Annex Alert & Pricing Sheet Review\n\nDavid, I flagged an unusual export of the Midwest route-pricing workbook from the staging directory last night. I suspect someone may have copied it to a removable USB device, though our endpoint DLP logging agent was disabled during server patching so there is no serial number or file-transfer hash confirming who ran the export.\n\n--- APPENDED HR ASSET RECEIPT ---\nSigned Equipment Return Form — Oct 16, 2026, 09:25 AM\nItems Returned by Elena Vance: 1x Corporate MacBook Pro (#ML-4092), 1x Building Badge (#B-8814). Received by: Priya Nair, HR."
+            }
+          ],
+          "fullText": "From: Marcus Chen, IT Infrastructure Lead\nTo: David Morales, VP of Operations\nDate: October 15, 2026, 4:10 PM\nSubject: Re: Server Annex Alert & Pricing Sheet Review\n\nDavid, I flagged an unusual export of the Midwest route-pricing workbook from the staging directory last night. I suspect someone may have copied it to a removable USB device, though our endpoint DLP logging agent was disabled during server patching so there is no serial number or file-transfer hash confirming who ran the export.\n\n--- APPENDED HR ASSET RECEIPT ---\nSigned Equipment Return Form — Oct 16, 2026, 09:25 AM\nItems Returned by Elena Vance: 1x Corporate MacBook Pro (#ML-4092), 1x Building Badge (#B-8814). Received by: Priya Nair, HR."
+        }
+      ],
+      "people": [
+        {
+          "id": "p-vm-1",
+          "name": "Elena Vance",
+          "role": "Plaintiff / Former Senior Fleet Optimization Analyst",
+          "affiliation": "Meridian Logistics Corp. (Former)",
+          "notes": "Asserts wrongful termination and retaliation following an Oct 2 compliance report."
+        },
+        {
+          "id": "p-vm-2",
+          "name": "David Morales",
+          "role": "VP of Operations",
+          "affiliation": "Meridian Logistics Corp.",
+          "notes": "Author of the October 16 termination memorandum."
+        },
+        {
+          "id": "p-vm-3",
+          "name": "Marcus Chen",
+          "role": "IT Infrastructure Lead",
+          "affiliation": "Meridian Logistics Corp.",
+          "notes": "Badge #B-3109 recorded entering 4th-Floor Server Annex at 22:15:44 on Oct 14."
+        },
+        {
+          "id": "p-vm-4",
+          "name": "Priya Nair",
+          "role": "HR Representative",
+          "affiliation": "Meridian Logistics Corp.",
+          "notes": "Signed Vance’s asset return receipt and deactivated Badge #B-8814 on Oct 16."
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-vm-1",
+          "code": "CLM-01",
+          "title": "Unauthorized 10:15 PM Server Annex Entry by Vance",
+          "description": "Meridian Logistics claims Elena Vance used her security badge on October 14, 2026 at 10:15 PM to enter the restricted 4th-Floor Server Annex.",
+          "assertedBy": "Meridian Logistics (David Morales)",
+          "status": "contradicted",
+          "sourceDocId": "doc-vm-1",
+          "sourceDocTitle": "Exhibit A — Notice of Termination for Cause",
+          "sourcePage": 1,
+          "verbatimPassage": "on the evening of October 14, 2026, at approximately 10:15 PM, you entered the restricted 4th-Floor Server Annex using your security badge",
+          "reasoning": "Directly refuted by Exhibit C (Badge Access Log), which shows Vance badged out at 18:42:09, her badge auto-suspended at 19:00:00, and Badge #B-3109 (Marcus Chen) entered the 4th-Floor Server Annex at 22:15:44."
+        },
+        {
+          "id": "c-vm-2",
+          "code": "CLM-02",
+          "title": "USB Data Export of Route-Pricing Spreadsheets by Vance",
+          "description": "Meridian Logistics asserts Vance exported confidential Midwest route-pricing spreadsheets onto an unencrypted personal USB drive.",
+          "assertedBy": "Meridian Logistics (David Morales)",
+          "status": "insufficient_evidence",
+          "sourceDocId": "doc-vm-1",
+          "sourceDocTitle": "Exhibit A — Notice of Termination for Cause",
+          "sourcePage": 1,
+          "verbatimPassage": "exported confidential Midwest route-pricing spreadsheets onto an unencrypted personal USB drive.",
+          "reasoning": "No digital forensic evidence links Vance to a USB export. Exhibit D confirms the endpoint DLP logging agent was disabled during patching and no file-transfer hash or USB serial number exists."
+        },
+        {
+          "id": "c-vm-3",
+          "code": "CLM-03",
+          "title": "Failure to Return Corporate Laptop at Exit Interview",
+          "description": "Management claims Vance failed to return her corporate laptop during the October 16 exit interview.",
+          "assertedBy": "Meridian Logistics (David Morales)",
+          "status": "contradicted",
+          "sourceDocId": "doc-vm-1",
+          "sourceDocTitle": "Exhibit A — Notice of Termination for Cause",
+          "sourcePage": 2,
+          "verbatimPassage": "you failed to return your corporate laptop during the October 16 exit interview, raising serious concern regarding ongoing unauthorized retention of proprietary files.",
+          "reasoning": "Contradicted by both Exhibit B (Vance affidavit) and Exhibit D (Signed Equipment Return Form by HR Rep Priya Nair at 09:25 AM on Oct 16 confirming receipt of MacBook Pro #ML-4092)."
+        },
+        {
+          "id": "c-vm-4",
+          "code": "CLM-04",
+          "title": "Vance Departed HQ at 6:42 PM on October 14",
+          "description": "Elena Vance asserts she left the Meridian HQ building at 6:42 PM on October 14 and did not return.",
+          "assertedBy": "Elena Vance (Plaintiff)",
+          "status": "supported",
+          "sourceDocId": "doc-vm-2",
+          "sourceDocTitle": "Exhibit B — Sworn Witness Statement of Elena Vance",
+          "sourcePage": 1,
+          "verbatimPassage": "At 6:42 PM, I badged out of the main lobby turnstile and walked directly to the Union Station commuter train.",
+          "reasoning": "Corroborated by Exhibit C raw badge log showing Main Lobby Turnstile OUT for Badge #B-8814 at 18:42:09 and nightly auto-suspension at 19:00:00."
+        },
+        {
+          "id": "c-vm-5",
+          "code": "CLM-05",
+          "title": "Prior Protected Compliance Complaint (Oct 2)",
+          "description": "Vance claims she filed a formal internal compliance complaint regarding irregular fuel-surcharge billing two weeks before termination.",
+          "assertedBy": "Elena Vance (Plaintiff)",
+          "status": "insufficient_evidence",
+          "sourceDocId": "doc-vm-2",
+          "sourceDocTitle": "Exhibit B — Sworn Witness Statement of Elena Vance",
+          "sourcePage": 2,
+          "verbatimPassage": "on October 2, 2026, I submitted a formal written complaint to Internal Compliance regarding irregular fuel-surcharge billing on the Great Lakes contract.",
+          "reasoning": "Stated in Vance’s sworn affidavit, but the underlying October 2 compliance filing or confirmation receipt is not yet attached in the current document set."
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ev-vm-1",
+          "code": "EVD-01",
+          "title": "Kestrel Turnstile Exit & Auto-Suspension Log",
+          "category": "digital_log",
+          "description": "Automated facility access log showing Vance’s Badge #B-8814 exited at 18:42:09 and was auto-suspended at 19:00:00.",
+          "sourceDocId": "doc-vm-3",
+          "sourceDocTitle": "Exhibit C — Automated Facility Badge Access Log (Oct 14–16)",
+          "sourcePage": 1,
+          "verbatimPassage": "2026-10-14 18:42:09 | Main Lobby Turnstile OUT | Badge #B-8814 | GRANTED\n2026-10-14 19:00:00 | Nightly After-Hours Lock | Badge #B-8814 | AUTO-SUSPENDED (Standard Policy)"
+        },
+        {
+          "id": "ev-vm-2",
+          "code": "EVD-02",
+          "title": "Server Annex Door Access by Marcus Chen (#B-3109)",
+          "category": "digital_log",
+          "description": "Access log entry proving Badge #B-3109 (assigned to IT Lead Marcus Chen) unlocked the 4th-Floor Server Annex at 22:15:44.",
+          "sourceDocId": "doc-vm-3",
+          "sourceDocTitle": "Exhibit C — Automated Facility Badge Access Log (Oct 14–16)",
+          "sourcePage": 1,
+          "verbatimPassage": "2026-10-14 22:15:44 | 4th-Fl Server Annex Door | Badge #B-3109 (M. Chen) | GRANTED"
+        },
+        {
+          "id": "ev-vm-3",
+          "code": "EVD-03",
+          "title": "Disabled DLP Agent Admission (No Forensic Hash)",
+          "category": "documentary",
+          "description": "IT Lead Marcus Chen admits endpoint DLP logging was disabled during patching and no USB serial or transfer hash exists.",
+          "sourceDocId": "doc-vm-4",
+          "sourceDocTitle": "Exhibit D — IT Security Audit Email & Asset Receipt",
+          "sourcePage": 1,
+          "verbatimPassage": "our endpoint DLP logging agent was disabled during server patching so there is no serial number or file-transfer hash confirming who ran the export."
+        },
+        {
+          "id": "ev-vm-4",
+          "code": "EVD-04",
+          "title": "Signed HR Equipment Return Form (#ML-4092)",
+          "category": "documentary",
+          "description": "Equipment hand-off receipt signed by HR Representative Priya Nair on Oct 16 at 09:25 AM confirming return of MacBook Pro #ML-4092 and Badge #B-8814.",
+          "sourceDocId": "doc-vm-4",
+          "sourceDocTitle": "Exhibit D — IT Security Audit Email & Asset Receipt",
+          "sourcePage": 1,
+          "verbatimPassage": "Signed Equipment Return Form — Oct 16, 2026, 09:25 AM\nItems Returned by Elena Vance: 1x Corporate MacBook Pro (#ML-4092), 1x Building Badge (#B-8814). Received by: Priya Nair, HR."
+        },
+        {
+          "id": "ev-vm-5",
+          "code": "EVD-05",
+          "title": "Vance Sworn Testimony on Commute & Receipt",
+          "category": "witness_testimony",
+          "description": "Sworn statement referencing 7:05 PM train and 7:48 PM Northgate Market purchase.",
+          "sourceDocId": "doc-vm-2",
+          "sourceDocTitle": "Exhibit B — Sworn Witness Statement of Elena Vance",
+          "sourcePage": 1,
+          "verbatimPassage": "I boarded the 7:05 PM express train and purchased dinner at Northgate Market at 7:48 PM, as reflected on my personal bank statement."
+        }
+      ],
+      "relationships": [
+        {
+          "id": "rel-vm-1",
+          "claimId": "c-vm-1",
+          "evidenceId": "ev-vm-1",
+          "type": "contradicts",
+          "explanation": "Vance’s badge exited HQ at 18:42 and was auto-suspended at 19:00, preventing any 22:15 entry."
+        },
+        {
+          "id": "rel-vm-2",
+          "claimId": "c-vm-1",
+          "evidenceId": "ev-vm-2",
+          "type": "contradicts",
+          "explanation": "The 22:15:44 Server Annex door entry belonged to Badge #B-3109 (Marcus Chen), not Vance."
+        },
+        {
+          "id": "rel-vm-3",
+          "claimId": "c-vm-2",
+          "evidenceId": "ev-vm-3",
+          "type": "related",
+          "explanation": "Chen’s email confirms DLP logging was disabled, leaving the USB export attribution unverified."
+        },
+        {
+          "id": "rel-vm-4",
+          "claimId": "c-vm-3",
+          "evidenceId": "ev-vm-4",
+          "type": "contradicts",
+          "explanation": "Signed HR receipt from 09:25 AM on Oct 16 directly disproves the claim that Vance kept her laptop."
+        },
+        {
+          "id": "rel-vm-5",
+          "claimId": "c-vm-4",
+          "evidenceId": "ev-vm-1",
+          "type": "supports",
+          "explanation": "Turnstile log timestamp 18:42:09 corroborates Vance’s sworn departure timeline."
+        },
+        {
+          "id": "rel-vm-6",
+          "claimId": "c-vm-4",
+          "evidenceId": "ev-vm-5",
+          "type": "supports",
+          "explanation": "Commuter train and market transaction testimony aligns with the 18:42 exit log."
+        }
+      ],
+      "timeline": [
+        {
+          "id": "tl-vm-1",
+          "dateSortKey": "2026-10-02T12:00:00",
+          "displayDate": "Oct 02, 2026",
+          "title": "Internal Compliance Complaint Submitted",
+          "description": "Elena Vance states she submitted a written complaint regarding irregular fuel-surcharge billing on the Great Lakes contract.",
+          "location": "Meridian Internal Compliance",
+          "peopleInvolved": [
+            "Elena Vance"
+          ],
+          "sourceDocId": "doc-vm-2",
+          "sourceDocTitle": "Exhibit B — Sworn Witness Statement of Elena Vance",
+          "sourcePage": 2,
+          "verbatimPassage": "on October 2, 2026, I submitted a formal written complaint to Internal Compliance regarding irregular fuel-surcharge billing",
+          "hasDiscrepancy": false,
+          "discrepancyNote": ""
+        },
+        {
+          "id": "tl-vm-2",
+          "dateSortKey": "2026-10-14T18:42:09",
+          "displayDate": "Oct 14, 2026 · 18:42",
+          "title": "Vance Badges Out of Meridian HQ",
+          "description": "Badge #B-8814 records Main Lobby Turnstile OUT at 18:42:09; nightly auto-suspension activates at 19:00:00.",
+          "location": "400 Harbor Ave · Main Lobby",
+          "peopleInvolved": [
+            "Elena Vance"
+          ],
+          "sourceDocId": "doc-vm-3",
+          "sourceDocTitle": "Exhibit C — Automated Facility Badge Access Log (Oct 14–16)",
+          "sourcePage": 1,
+          "verbatimPassage": "2026-10-14 18:42:09 | Main Lobby Turnstile OUT | Badge #B-8814 | GRANTED",
+          "hasDiscrepancy": false,
+          "discrepancyNote": ""
+        },
+        {
+          "id": "tl-vm-3",
+          "dateSortKey": "2026-10-14T22:15:44",
+          "displayDate": "Oct 14, 2026 · 22:15",
+          "title": "4th-Floor Server Annex Entry Event",
+          "description": "Termination memo attributes 10:15 PM Server Annex entry to Vance, whereas raw security logs record Badge #B-3109 (Marcus Chen).",
+          "location": "4th-Floor Server Annex",
+          "peopleInvolved": [
+            "Marcus Chen",
+            "Elena Vance"
+          ],
+          "sourceDocId": "doc-vm-3",
+          "sourceDocTitle": "Exhibit C — Automated Facility Badge Access Log (Oct 14–16)",
+          "sourcePage": 1,
+          "verbatimPassage": "2026-10-14 22:15:44 | 4th-Fl Server Annex Door | Badge #B-3109 (M. Chen) | GRANTED",
+          "hasDiscrepancy": true,
+          "discrepancyNote": "Exhibit A attributes the 22:15 entry to Vance, conflicting with Exhibit C showing Marcus Chen (#B-3109)."
+        },
+        {
+          "id": "tl-vm-4",
+          "dateSortKey": "2026-10-15T16:10:00",
+          "displayDate": "Oct 15, 2026 · 16:10",
+          "title": "IT Audit Email Sent to VP Morales",
+          "description": "Marcus Chen reports an unusual staging-directory export but discloses DLP logging was disabled.",
+          "location": "Meridian HQ · IT / Operations",
+          "peopleInvolved": [
+            "Marcus Chen",
+            "David Morales"
+          ],
+          "sourceDocId": "doc-vm-4",
+          "sourceDocTitle": "Exhibit D — IT Security Audit Email & Asset Receipt",
+          "sourcePage": 1,
+          "verbatimPassage": "our endpoint DLP logging agent was disabled during server patching so there is no serial number or file-transfer hash",
+          "hasDiscrepancy": false,
+          "discrepancyNote": ""
+        },
+        {
+          "id": "tl-vm-5",
+          "dateSortKey": "2026-10-16T09:25:00",
+          "displayDate": "Oct 16, 2026 · 09:25",
+          "title": "Corporate Laptop & Keycard Surrendered; Termination Issued",
+          "description": "HR Representative Priya Nair signs asset return receipt for MacBook Pro #ML-4092 and deactivates Badge #B-8814 at 09:27; termination memo asserts laptop was not returned.",
+          "location": "Meridian HQ · HR Office",
+          "peopleInvolved": [
+            "Elena Vance",
+            "Priya Nair",
+            "David Morales"
+          ],
+          "sourceDocId": "doc-vm-4",
+          "sourceDocTitle": "Exhibit D — IT Security Audit Email & Asset Receipt",
+          "sourcePage": 1,
+          "verbatimPassage": "Signed Equipment Return Form — Oct 16, 2026, 09:25 AM\nItems Returned by Elena Vance: 1x Corporate MacBook Pro (#ML-4092)",
+          "hasDiscrepancy": true,
+          "discrepancyNote": "Exhibit A Page 2 claims Vance failed to return her laptop, contradicting the 09:25 AM signed receipt."
+        }
+      ],
+      "contradictions": [
+        {
+          "id": "con-vm-1",
+          "title": "Conflicting Attribution of 10:15 PM Server Annex Access",
+          "severity": "high",
+          "description": "The termination memorandum accuses Elena Vance of entering the 4th-Floor Server Annex at 10:15 PM on October 14, while the raw physical security log shows Vance departed at 6:42 PM and Marcus Chen (#B-3109) entered at 22:15:44.",
+          "statementA": {
+            "docId": "doc-vm-1",
+            "docTitle": "Exhibit A — Notice of Termination for Cause",
+            "page": 1,
+            "speakerOrSource": "David Morales (Termination Memo)",
+            "excerpt": "on the evening of October 14, 2026, at approximately 10:15 PM, you entered the restricted 4th-Floor Server Annex using your security badge"
+          },
+          "statementB": {
+            "docId": "doc-vm-3",
+            "docTitle": "Exhibit C — Automated Facility Badge Access Log (Oct 14–16)",
+            "page": 1,
+            "speakerOrSource": "Kestrel Physical Security Log",
+            "excerpt": "2026-10-14 19:00:00 | Nightly After-Hours Lock | Badge #B-8814 | AUTO-SUSPENDED ... 22:15:44 | 4th-Fl Server Annex Door | Badge #B-3109 (M. Chen) | GRANTED"
+          },
+          "affectedClaimIds": [
+            "c-vm-1",
+            "c-vm-4"
+          ],
+          "analysis": "Because Badge #B-8814 is Tier 3rd-Floor Standard and was auto-suspended at 19:00:00, the physical access records directly undermine Meridian’s primary factual basis for for-cause dismissal.",
+          "resolved": false
+        },
+        {
+          "id": "con-vm-2",
+          "title": "Disputed Return of Corporate MacBook Pro (#ML-4092)",
+          "severity": "high",
+          "description": "Management’s October 16 termination notice alleges Vance failed to return her corporate laptop, directly conflicting with the signed HR Equipment Return Form timed at 09:25 AM the same morning.",
+          "statementA": {
+            "docId": "doc-vm-1",
+            "docTitle": "Exhibit A — Notice of Termination for Cause",
+            "page": 2,
+            "speakerOrSource": "David Morales (Termination Memo)",
+            "excerpt": "you failed to return your corporate laptop during the October 16 exit interview, raising serious concern regarding ongoing unauthorized retention of proprietary files."
+          },
+          "statementB": {
+            "docId": "doc-vm-4",
+            "docTitle": "Exhibit D — IT Security Audit Email & Asset Receipt",
+            "page": 1,
+            "speakerOrSource": "Priya Nair (Signed HR Receipt)",
+            "excerpt": "Signed Equipment Return Form — Oct 16, 2026, 09:25 AM\nItems Returned by Elena Vance: 1x Corporate MacBook Pro (#ML-4092), 1x Building Badge (#B-8814). Received by: Priya Nair, HR."
+          },
+          "affectedClaimIds": [
+            "c-vm-3"
+          ],
+          "analysis": "HR’s contemporaneous signed receipt and the 09:27 AM badge deactivation confirm Vance surrendered both corporate devices prior to or during her morning exit meeting.",
+          "resolved": false
+        }
+      ],
+      "summary": {
+        "overview": "Elena Vance challenges her October 16, 2026 for-cause termination from Meridian Logistics Corp. Cross-examination of four case exhibits reveals two high-severity factual contradictions in Meridian’s termination rationale and shows that the alleged USB data export lacks forensic logging support.",
+        "undisputedFacts": [
+          "Elena Vance held Badge #B-8814 with 3rd-Floor Standard tier clearance.",
+          "Vance badged out of the Main Lobby Turnstile at 18:42:09 on October 14, 2026.",
+          "Meridian’s endpoint DLP logging agent was disabled during server patching on October 14.",
+          "Meridian withheld Vance’s Q3 performance bonus of $18,500 upon termination."
+        ],
+        "disputedIssues": [
+          "Identity of the individual who accessed the 4th-Floor Server Annex at 22:15:44 on October 14 (Morales alleges Vance; Badge Log records Marcus Chen #B-3109).",
+          "Whether Vance failed to surrender Corporate MacBook Pro #ML-4092 on October 16 (refuted by HR signed receipt).",
+          "Whether any unauthorized USB export actually occurred or can be attributed to Vance."
+        ],
+        "reviewRecommendations": [
+          "Obtain the October 2, 2026 Internal Compliance complaint filing and bank/transit receipts referenced in Exhibit B to substantiate CLM-05 and EVD-05.",
+          "Subpoena server staging access logs and interview Marcus Chen regarding his 22:15:44 entry to the 4th-Floor Server Annex."
+        ]
+      }
+    },
+    {
+      "id": "case-state-holloway",
+      "title": "State v. Holloway",
+      "caseNumber": "CR-2026-08914",
+      "jurisdiction": "District Criminal Division · Evidentiary Review",
+      "category": "Criminal Defense",
+      "description": "Commercial warehouse burglary prosecution centered on night-watchman eyewitness identification and municipal lighting/CCTV maintenance records.",
+      "createdAt": "2026-11-18T11:00:00.000Z",
+      "updatedAt": "2026-11-24T16:45:00.000Z",
+      "lastAnalyzedAt": "2026-11-24T16:45:00.000Z",
+      "documents": [
+        {
+          "id": "doc-sh-1",
+          "title": "Police Incident Report #2026-9914",
+          "docType": "investigation_report",
+          "fileName": "police_incident_report.txt",
+          "uploadedAt": "2026-11-18T11:05:00.000Z",
+          "pageCount": 1,
+          "pages": [
+            {
+              "pageNumber": 1,
+              "text": "METROPOLITAN POLICE DEPT — INCIDENT REPORT #2026-9914\nDate of Incident: November 3, 2026 | Reported: 11:40 PM\nLocation: Dock 7, Harborline Supply Warehouse\nReporting Officer: Sgt. T. Alvarez\n\nOfficers responded to an intrusion alarm at Dock 7 at 11:40 PM. Padlock on the roll-up door had been sheared. Security guard Ramesh Kapoor stated he observed a male in a dark jacket fleeing toward Elm Alley at 11:32 PM under bright sodium floodlights and identified the individual as former dock worker Owen Holloway.\n\nCanvas of the loading bay yielded a dropped crowbar near Bay 4. No latent fingerprints were recovered at the scene."
+            }
+          ],
+          "fullText": "METROPOLITAN POLICE DEPT — INCIDENT REPORT #2026-9914\nDate of Incident: November 3, 2026 | Reported: 11:40 PM\nLocation: Dock 7, Harborline Supply Warehouse\nReporting Officer: Sgt. T. Alvarez\n\nOfficers responded to an intrusion alarm at Dock 7 at 11:40 PM. Padlock on the roll-up door had been sheared. Security guard Ramesh Kapoor stated he observed a male in a dark jacket fleeing toward Elm Alley at 11:32 PM under bright sodium floodlights and identified the individual as former dock worker Owen Holloway.\n\nCanvas of the loading bay yielded a dropped crowbar near Bay 4. No latent fingerprints were recovered at the scene."
+        },
+        {
+          "id": "doc-sh-2",
+          "title": "Municipal Lighting & CCTV Work Order Log",
+          "docType": "evidence_record",
+          "fileName": "municipal_lighting_cctv_log.txt",
+          "uploadedAt": "2026-11-18T11:12:00.000Z",
+          "pageCount": 1,
+          "pages": [
+            {
+              "pageNumber": 1,
+              "text": "CITY PUBLIC WORKS — ELECTRICAL & LIGHTING DISPATCH LOG\nDistrict: Harborline Industrial Corridor\n\nTicket #PW-4410 | Opened: Nov 2, 2026 14:20 | Status: OUTAGE ACTIVE THRU NOV 4\nDescription: Transformer relay fault on Feeder Line 12. All overhead floodlights along Dock 7 and Elm Alley completely offline from Nov 2 18:00 through Nov 4 09:15.\n\nNote: Harborline Warehouse exterior CCTV Camera #4 (facing Dock 7) reported offline due to same power outage."
+            }
+          ],
+          "fullText": "CITY PUBLIC WORKS — ELECTRICAL & LIGHTING DISPATCH LOG\nDistrict: Harborline Industrial Corridor\n\nTicket #PW-4410 | Opened: Nov 2, 2026 14:20 | Status: OUTAGE ACTIVE THRU NOV 4\nDescription: Transformer relay fault on Feeder Line 12. All overhead floodlights along Dock 7 and Elm Alley completely offline from Nov 2 18:00 through Nov 4 09:15.\n\nNote: Harborline Warehouse exterior CCTV Camera #4 (facing Dock 7) reported offline due to same power outage."
+        }
+      ],
+      "people": [
+        {
+          "id": "p-sh-1",
+          "name": "Owen Holloway",
+          "role": "Defendant / Former Dock Worker",
+          "affiliation": "Harborline Supply (Former)",
+          "notes": "Identified by witness R. Kapoor."
+        },
+        {
+          "id": "p-sh-2",
+          "name": "Ramesh Kapoor",
+          "role": "Eyewitness / Security Guard",
+          "affiliation": "Harborline Supply Warehouse",
+          "notes": "Reported seeing suspect under bright floodlights at 11:32 PM."
+        },
+        {
+          "id": "p-sh-3",
+          "name": "Sgt. T. Alvarez",
+          "role": "Responding Officer",
+          "affiliation": "Metropolitan Police Dept",
+          "notes": "Authored Incident Report #2026-9914."
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-sh-1",
+          "code": "CLM-01",
+          "title": "Clear Eyewitness Identification Under Bright Floodlights",
+          "description": "Prosecution relies on guard Ramesh Kapoor’s identification of Owen Holloway fleeing Dock 7 at 11:32 PM under bright sodium floodlights.",
+          "assertedBy": "State / R. Kapoor",
+          "status": "contradicted",
+          "sourceDocId": "doc-sh-1",
+          "sourceDocTitle": "Police Incident Report #2026-9914",
+          "sourcePage": 1,
+          "verbatimPassage": "observed a male in a dark jacket fleeing toward Elm Alley at 11:32 PM under bright sodium floodlights and identified the individual as former dock worker Owen Holloway.",
+          "reasoning": "Municipal Public Works Ticket #PW-4410 proves Feeder Line 12 suffered a transformer relay fault leaving all Dock 7 and Elm Alley floodlights offline from Nov 2 through Nov 4."
+        },
+        {
+          "id": "c-sh-2",
+          "code": "CLM-02",
+          "title": "Forensic Link to Recovered Crowbar",
+          "description": "The crowbar recovered near Bay 4 connects the defendant to the sheared padlock.",
+          "assertedBy": "State Prosecution",
+          "status": "insufficient_evidence",
+          "sourceDocId": "doc-sh-1",
+          "sourceDocTitle": "Police Incident Report #2026-9914",
+          "sourcePage": 1,
+          "verbatimPassage": "Canvas of the loading bay yielded a dropped crowbar near Bay 4. No latent fingerprints were recovered at the scene.",
+          "reasoning": "No fingerprints, DNA, or tool-mark comparison records connect the crowbar to Owen Holloway."
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ev-sh-1",
+          "code": "EVD-01",
+          "title": "Public Works Outage Ticket #PW-4410",
+          "category": "digital_log",
+          "description": "Official city dispatch log verifying Dock 7 and Elm Alley overhead floodlights were offline during the Nov 3 incident.",
+          "sourceDocId": "doc-sh-2",
+          "sourceDocTitle": "Municipal Lighting & CCTV Work Order Log",
+          "sourcePage": 1,
+          "verbatimPassage": "All overhead floodlights along Dock 7 and Elm Alley completely offline from Nov 2 18:00 through Nov 4 09:15."
+        },
+        {
+          "id": "ev-sh-2",
+          "code": "EVD-02",
+          "title": "Recovered Crowbar Without Latent Prints",
+          "category": "physical_forensic",
+          "description": "Dropped crowbar near Bay 4 with zero latent fingerprints recovered.",
+          "sourceDocId": "doc-sh-1",
+          "sourceDocTitle": "Police Incident Report #2026-9914",
+          "sourcePage": 1,
+          "verbatimPassage": "yielded a dropped crowbar near Bay 4. No latent fingerprints were recovered at the scene."
+        }
+      ],
+      "relationships": [
+        {
+          "id": "rel-sh-1",
+          "claimId": "c-sh-1",
+          "evidenceId": "ev-sh-1",
+          "type": "contradicts",
+          "explanation": "Lighting outage ticket disproves the witness’s claim of bright floodlight visibility."
+        },
+        {
+          "id": "rel-sh-2",
+          "claimId": "c-sh-2",
+          "evidenceId": "ev-sh-2",
+          "type": "related",
+          "explanation": "Physical crowbar lacks forensic prints linking it to the accused."
+        }
+      ],
+      "timeline": [
+        {
+          "id": "tl-sh-1",
+          "dateSortKey": "2026-11-02T18:00:00",
+          "displayDate": "Nov 02, 2026 · 18:00",
+          "title": "Feeder Line 12 Power & Floodlight Outage Begins",
+          "description": "Transformer fault disables Dock 7 floodlights, Elm Alley lighting, and Exterior CCTV Camera #4.",
+          "location": "Harborline Industrial Corridor",
+          "peopleInvolved": [],
+          "sourceDocId": "doc-sh-2",
+          "sourceDocTitle": "Municipal Lighting & CCTV Work Order Log",
+          "sourcePage": 1,
+          "verbatimPassage": "All overhead floodlights along Dock 7 and Elm Alley completely offline from Nov 2 18:00 through Nov 4 09:15.",
+          "hasDiscrepancy": false,
+          "discrepancyNote": ""
+        },
+        {
+          "id": "tl-sh-2",
+          "dateSortKey": "2026-11-03T23:32:00",
+          "displayDate": "Nov 03, 2026 · 23:32",
+          "title": "Purported Suspect Sighting at Dock 7",
+          "description": "Guard R. Kapoor reports seeing a suspect under bright floodlights; municipal logs show area was unlit.",
+          "location": "Dock 7 / Elm Alley",
+          "peopleInvolved": [
+            "Ramesh Kapoor",
+            "Owen Holloway"
+          ],
+          "sourceDocId": "doc-sh-1",
+          "sourceDocTitle": "Police Incident Report #2026-9914",
+          "sourcePage": 1,
+          "verbatimPassage": "observed a male in a dark jacket fleeing toward Elm Alley at 11:32 PM under bright sodium floodlights",
+          "hasDiscrepancy": true,
+          "discrepancyNote": "Witness states floodlights were bright, conflicting with Public Works Ticket #PW-4410 outage."
+        },
+        {
+          "id": "tl-sh-3",
+          "dateSortKey": "2026-11-03T23:40:00",
+          "displayDate": "Nov 03, 2026 · 23:40",
+          "title": "Police Respond to Intrusion Alarm",
+          "description": "Sgt. Alvarez responds to Dock 7, notes sheared padlock, and recovers crowbar without fingerprints.",
+          "location": "Dock 7, Harborline Supply Warehouse",
+          "peopleInvolved": [
+            "Sgt. T. Alvarez"
+          ],
+          "sourceDocId": "doc-sh-1",
+          "sourceDocTitle": "Police Incident Report #2026-9914",
+          "sourcePage": 1,
+          "verbatimPassage": "Officers responded to an intrusion alarm at Dock 7 at 11:40 PM. Padlock on the roll-up door had been sheared.",
+          "hasDiscrepancy": false,
+          "discrepancyNote": ""
+        }
+      ],
+      "contradictions": [
+        {
+          "id": "con-sh-1",
+          "title": "Illumination Conditions During Eyewitness Identification",
+          "severity": "high",
+          "description": "Witness Ramesh Kapoor told police he identified Owen Holloway under bright sodium floodlights at 11:32 PM, whereas city utility records prove those floodlights were offline.",
+          "statementA": {
+            "docId": "doc-sh-1",
+            "docTitle": "Police Incident Report #2026-9914",
+            "page": 1,
+            "speakerOrSource": "Ramesh Kapoor (via Sgt. Alvarez)",
+            "excerpt": "fleeing toward Elm Alley at 11:32 PM under bright sodium floodlights and identified the individual as former dock worker Owen Holloway."
+          },
+          "statementB": {
+            "docId": "doc-sh-2",
+            "docTitle": "Municipal Lighting & CCTV Work Order Log",
+            "page": 1,
+            "speakerOrSource": "City Public Works Ticket #PW-4410",
+            "excerpt": "All overhead floodlights along Dock 7 and Elm Alley completely offline from Nov 2 18:00 through Nov 4 09:15."
+          },
+          "affectedClaimIds": [
+            "c-sh-1"
+          ],
+          "analysis": "The lighting outage casts serious doubt on the reliability of the nighttime identification and explains why exterior CCTV Camera #4 captured no footage.",
+          "resolved": false
+        }
+      ],
+      "summary": {
+        "overview": "State v. Holloway rests heavily on a nighttime eyewitness identification at Dock 7 and a recovered crowbar. Utility records demonstrate that the area floodlights and CCTV were offline during the alleged sighting, and no forensic prints link Holloway to the crowbar.",
+        "undisputedFacts": [
+          "An intrusion alarm triggered at Dock 7 at 11:40 PM on November 3, 2026.",
+          "The roll-up door padlock was sheared and a crowbar was recovered near Bay 4 with no latent fingerprints.",
+          "Exterior CCTV Camera #4 was offline due to a Feeder Line 12 transformer fault."
+        ],
+        "disputedIssues": [
+          "Whether witness Ramesh Kapoor could reliably identify Owen Holloway at 11:32 PM given the Feeder Line 12 lighting outage."
+        ],
+        "reviewRecommendations": [
+          "Verify whether any auxiliary battery-backed emergency lights operated near Dock 7.",
+          "Check defendant alibi records for November 3 between 11:00 PM and midnight."
+        ]
+      }
+    }
+  ]
+}

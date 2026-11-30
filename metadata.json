@@ -1,0 +1,6 @@
+{
+  "name": "CaseTrace — AI Legal Evidence & Argument Mapper",
+  "description": "AI-powered legal document analysis workspace that extracts claims, evidence, chronological timelines, and cross-document contradictions into an interactive evidence map.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
