@@ -94,6 +94,15 @@ async function withRetry<T>(fn: () => Promise<T>, maxAttempts = 3): Promise<T> {
   throw lastError;
 }
 
+function parseModelJson<T>(rawText: string): T {
+  const cleaned = rawText
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+  return JSON.parse(cleaned) as T;
+}
+
 function formatDocumentsForPrompt(docs: CaseDocument[]): string {
   return docs
     .map((doc) => {
@@ -364,7 +373,7 @@ INSTRUCTIONS:
     throw new Error('The AI model returned an empty analysis response.');
   }
 
-  const parsed = JSON.parse(rawText) as RawAiAnalysis;
+  const parsed = parseModelJson<RawAiAnalysis>(rawText);
 
   const claims: ClaimItem[] = (parsed.claims ?? []).map((c, idx) => {
     const doc = resolveDoc(c.sourceDocId);
@@ -578,7 +587,7 @@ INSTRUCTIONS:
     throw new Error('The Indian Law assistant returned an empty response.');
   }
 
-  const parsed = JSON.parse(rawText) as RawAssistantResponse;
+  const parsed = parseModelJson<RawAssistantResponse>(rawText);
 
   const citedDocRefs: AssistantCitation[] = (parsed.citedDocRefs ?? [])
     .filter((ref) => docMap.has(ref.docId))

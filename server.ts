@@ -16,7 +16,7 @@ import type {
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
-app.use(express.json({ limit: '6mb' }));
+app.use(express.json({ limit: '25mb' }));
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -149,6 +149,49 @@ app.post('/api/extract-pdf', upload.single('file'), async (req, res) => {
   }
 });
 
+function formatGeminiRouteError(err: unknown, fallback: string): { statusCode: number; message: string } {
+  const rawMessage = err instanceof Error ? err.message : fallback;
+  const lower = rawMessage.toLowerCase();
+
+  if (lower.includes('reported as leaked') || (lower.includes('permission_denied') && lower.includes('api key'))) {
+    return {
+      statusCode: 400,
+      message:
+        'Your Gemini API key was rejected by Google (403 PERMISSION_DENIED — reported as leaked). Please create a new API key and update GEMINI_API_KEY in the Settings > Secrets panel, then retry.',
+    };
+  }
+
+  if (
+    lower.includes('api_key_invalid') ||
+    lower.includes('api key not valid') ||
+    lower.includes('not configured')
+  ) {
+    return {
+      statusCode: 400,
+      message:
+        'Your GEMINI_API_KEY is missing or invalid. Please check your key in the Settings > Secrets panel.',
+    };
+  }
+
+  if (lower.includes('permission_denied') || lower.includes('403')) {
+    return {
+      statusCode: 400,
+      message:
+        'Gemini API permission denied (403). Please verify or replace your GEMINI_API_KEY in the Settings > Secrets panel.',
+    };
+  }
+
+  if (lower.includes('resource_exhausted') || lower.includes('429')) {
+    return {
+      statusCode: 429,
+      message:
+        'Gemini API quota exceeded (429). Please retry shortly or select a billing-enabled key in Settings > Secrets.',
+    };
+  }
+
+  return { statusCode: 502, message: rawMessage };
+}
+
 app.post('/api/analyze', async (req, res) => {
   try {
     const legalCase = req.body?.legalCase as LegalCase | undefined;
@@ -160,12 +203,7 @@ app.post('/api/analyze', async (req, res) => {
     const result = await analyzeCaseWithGemini(legalCase);
     res.json(result);
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'AI analysis failed.';
-    const lower = message.toLowerCase();
-    const statusCode =
-      lower.includes('api_key') || lower.includes('permission_denied') || lower.includes('not configured')
-        ? 400
-        : 500;
+    const { statusCode, message } = formatGeminiRouteError(err, 'AI analysis failed.');
     res.status(statusCode).json({ error: message });
   }
 });
@@ -205,15 +243,41 @@ app.post('/api/assistant', async (req, res) => {
 
     res.json(reply);
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Indian Law assistant request failed.';
-    const lower = message.toLowerCase();
-    const statusCode =
-      lower.includes('api_key') || lower.includes('permission_denied') || lower.includes('not configured')
-        ? 400
-        : 500;
+    const { statusCode, message } = formatGeminiRouteError(
+      err,
+      'Indian Law assistant request failed.',
+    );
     res.status(statusCode).json({ error: message });
   }
 });
+
+app.all('/api/*', (_req, res) => {
+  res.status(404).json({ error: 'API endpoint not found.' });
+});
+
+app.use(
+  (
+    err: unknown,
+    req: express.Request,
+    res: express.Response,
+    next: express.NextFunction,
+  ) => {
+    if (req.path.startsWith('/api/')) {
+      const errObj = err as { status?: number; statusCode?: number; message?: string; code?: string };
+      const status =
+        errObj?.code === 'LIMIT_FILE_SIZE'
+          ? 413
+          : errObj?.status || errObj?.statusCode || 400;
+      const message =
+        errObj?.code === 'LIMIT_FILE_SIZE'
+          ? 'Uploaded file exceeds the 10 MB limit.'
+          : errObj?.message || 'Invalid API request.';
+      res.status(status).json({ error: message });
+      return;
+    }
+    next(err);
+  },
+);
 
 async function startServer() {
   const httpServer = http.createServer(app);

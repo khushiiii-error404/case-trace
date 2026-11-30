@@ -43,6 +43,34 @@ import type {
 
 type WorkspaceTab = 'map' | 'timeline' | 'contradictions' | 'summary' | 'documents';
 
+async function parseApiJson<T>(res: Response, fallbackError: string): Promise<T> {
+  const raw = await res.text();
+  if (!raw) {
+    if (!res.ok) {
+      throw new Error(`${fallbackError} (HTTP ${res.status})`);
+    }
+    return {} as T;
+  }
+  try {
+    const parsed = JSON.parse(raw) as T & { error?: string };
+    if (!res.ok) {
+      throw new Error(parsed.error || `${fallbackError} (HTTP ${res.status})`);
+    }
+    return parsed;
+  } catch (err: unknown) {
+    if (err instanceof SyntaxError) {
+      throw new Error(
+        res.status === 413
+          ? 'Case payload is too large for a single request. Try removing unused exhibits or splitting large files.'
+          : res.status === 403
+            ? 'Access blocked or Gemini API key rejected (HTTP 403). Check your GEMINI_API_KEY in Settings > Secrets and reload the page.'
+            : `Server returned an unexpected response (HTTP ${res.status}). Please retry in a moment.`,
+      );
+    }
+    throw err;
+  }
+}
+
 export default function App() {
   const [authReady, setAuthReady] = useState<boolean>(false);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
@@ -208,10 +236,9 @@ export default function App() {
       method: 'POST',
       body: form,
     });
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data.error || 'Failed to process document.');
-    }
+    const data = await parseApiJson<{
+      document: Parameters<typeof addDocumentToFirestore>[2];
+    }>(res, 'Failed to process document.');
     await addDocumentToFirestore(currentUser.uid, activeCase.id, data.document);
   };
 
@@ -226,10 +253,9 @@ export default function App() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data.error || 'Failed to save document.');
-    }
+    const data = await parseApiJson<{
+      document: Parameters<typeof addDocumentToFirestore>[2];
+    }>(res, 'Failed to save document.');
     await addDocumentToFirestore(currentUser.uid, activeCase.id, data.document);
   };
 
@@ -247,15 +273,20 @@ export default function App() {
     setIsAnalyzing(true);
     setErrorBanner(null);
     try {
+      const compactCase: LegalCase = {
+        ...activeCase,
+        documents: activeCase.documents.map((d) => ({ ...d, fullText: '' })),
+        assistantMessages: [],
+      };
       const res = await fetch('/api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ legalCase: activeCase }),
+        body: JSON.stringify({ legalCase: compactCase }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'AI analysis failed.');
-      }
+      const data = await parseApiJson<Parameters<typeof saveCaseAnalysisToFirestore>[1]>(
+        res,
+        'AI analysis failed.',
+      );
       await saveCaseAnalysisToFirestore(activeCase.id, data);
       if (activeTab === 'documents') {
         setActiveTab('map');
@@ -301,20 +332,27 @@ export default function App() {
 
   const handleAskAssistant = async (question: string) => {
     if (!currentUser || !activeCase) return;
+    const compactCase: LegalCase = {
+      ...activeCase,
+      documents: activeCase.documents.map((d) => ({ ...d, fullText: '' })),
+      assistantMessages: [],
+    };
     const res = await fetch('/api/assistant', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        legalCase: activeCase,
+        legalCase: compactCase,
         profile,
         question,
-        history: activeCase.assistantMessages ?? [],
+        history: (activeCase.assistantMessages ?? []).slice(-6),
       }),
     });
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data.error || 'Assistant request failed.');
-    }
+    const data = await parseApiJson<{
+      answer: string;
+      applicableProvisions?: Parameters<typeof appendAssistantExchangeToFirestore>[3]['applicableProvisions'];
+      citedDocRefs?: Parameters<typeof appendAssistantExchangeToFirestore>[3]['citedDocRefs'];
+      suggestedFollowUps?: string[];
+    }>(res, 'Assistant request failed.');
     await appendAssistantExchangeToFirestore(currentUser.uid, activeCase.id, question, {
       content: data.answer,
       applicableProvisions: data.applicableProvisions ?? [],
